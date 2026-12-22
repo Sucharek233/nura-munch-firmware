@@ -18,6 +18,22 @@ All files come from munch's stock firmware (Qualcomm / Xiaomi). Split
 | `qcom/sm8250/xiaomi/munch/adsp.mbn` | `adsp.mdt` | audio DSP remoteproc |
 | `qcom/sm8250/xiaomi/munch/slpi.mbn` | `slpi.mdt` | sensors DSP remoteproc |
 
+### Sensor DSP files (`usr/share/qcom/sm8250/Xiaomi/munch/`)
+
+Served to the SLPI by `hexagonrpcd`, which finds this directory from the
+device tree (model "Xiaomi ...", compatible "xiaomi,munch").
+
+| Path | From (stock) |
+|---|---|
+| `dsp/sdsp/` | `/vendor/dsp/sdsp` (fastrpc shell, sensor libraries) |
+| `sensors/config/` | `/vendor/etc/sensors/config` (sensor JSON configs) |
+| `sensors/sns_reg.conf` | `/vendor/etc/sensors/sns_reg_config` |
+| `socinfo/` | 5 generic `/sys/devices/soc0` values (no serial number) |
+
+`sensors/registry/` is deliberately absent: it holds each phone's factory
+calibration. The device package fills it at boot from the phone's own
+`persist` partition (mounted read-only).
+
 ## Never committed here
 
 Per-device data stays off this repo: EFS / modemst partition dumps (IMEI,
