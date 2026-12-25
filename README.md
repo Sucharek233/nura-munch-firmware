@@ -24,6 +24,23 @@ Source: the stock fastboot ROM
 identical to the ones in its `images/NON-HLOS.bin` (`image/` directory).
 `a650_zap` isn't in that image and came from a dump of munch's firmware.
 
+### Camera sensor tables (`lib/firmware/xiaomi/munch/camera/`)
+
+Register tables for the `munch-camera` kernel driver, made from the sensor
+module files of munch's stock camera stack
+(`/vendor/lib64/camera/com.qti.sensormodule.munch_*.bin`) with
+`tools/camsensor.py` of the
+[hakios](https://github.com/Akhdaa/hakios-xiaomi-munch) port. The module files
+came from a dump of munch's firmware. They are the same for every phone, the
+per-phone calibration is in the camera modules' EEPROMs and isn't used.
+
+| File | From | Camera |
+|---|---|---|
+| `ov64b40.tab` | `munch_sunny_ov64b40_wide` | main (Sunny module) |
+| `imx582.tab` | `munch_ofilm_imx582_wide` | main (Ofilm module) |
+| `imx596.tab` | `munch_sunny_imx596_front` (the Ofilm one gives the same table) | front |
+| `gc02m1.tab` | `munch_sunny_gc02m1_macro` (the Ofilm one gives the same table) | macro |
+
 ### Sensor DSP files (`usr/share/qcom/sm8250/Xiaomi/munch/`)
 
 Served to the SLPI by `hexagonrpcd`, which finds this directory from the
