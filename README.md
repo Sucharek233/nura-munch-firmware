@@ -17,7 +17,12 @@ All files come from munch's stock firmware (Qualcomm / Xiaomi). Split
 | `qcom/sm8250/xiaomi/munch/a650_zap.mbn` | `a650_zap.mdt` | GPU (zap shader) |
 | `qcom/sm8250/xiaomi/munch/adsp.mbn` | `adsp.mdt` | audio DSP remoteproc |
 | `qcom/sm8250/xiaomi/munch/slpi.mbn` | `slpi.mdt` | sensors DSP remoteproc |
-| `qcom/sm8250/xiaomi/munch/venus.mbn` | `venus.mdt` in `NON-HLOS.bin`, stock ROM OS1.0.12.0.ULMMIXM | video decoder and encoder |
+| `qcom/sm8250/xiaomi/munch/venus.mbn` | `venus.mdt` | video decoder and encoder |
+
+Source: the stock fastboot ROM
+`munch_global_images_OS1.0.12.0.ULMMIXM_14.0`. `adsp`, `slpi` and `venus` are
+identical to the ones in its `images/NON-HLOS.bin` (`image/` directory).
+`a650_zap` isn't in that image and came from a dump of munch's firmware.
 
 ### Sensor DSP files (`usr/share/qcom/sm8250/Xiaomi/munch/`)
 
