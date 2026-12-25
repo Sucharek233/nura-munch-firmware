@@ -10,13 +10,14 @@ All files come from munch's stock firmware (Qualcomm / Xiaomi). Split
 `tools/squash-mdt.py` (output verified byte-identical to the stock joined
 `a650_zap.elf`). Regenerate everything with:
 
-    tools/import-from-dump.sh /path/to/munch-firmware-dump
+    tools/import-from-dump.sh /path/to/munch-firmware-dump /path/to/modem/image
 
 | File | From | Used by |
 |---|---|---|
 | `qcom/sm8250/xiaomi/munch/a650_zap.mbn` | `a650_zap.mdt` | GPU (zap shader) |
 | `qcom/sm8250/xiaomi/munch/adsp.mbn` | `adsp.mdt` | audio DSP remoteproc |
 | `qcom/sm8250/xiaomi/munch/slpi.mbn` | `slpi.mdt` | sensors DSP remoteproc |
+| `qcom/sm8250/xiaomi/munch/venus.mbn` | `venus.mdt` in `NON-HLOS.bin`, stock ROM OS1.0.12.0.ULMMIXM | video decoder and encoder |
 
 ### Sensor DSP files (`usr/share/qcom/sm8250/Xiaomi/munch/`)
 
