@@ -24,6 +24,15 @@ Source: the stock fastboot ROM
 identical to the ones in its `images/NON-HLOS.bin` (`image/` directory).
 `a650_zap` isn't in that image and came from a dump of munch's firmware.
 
+### Fingerprint application (`lib/firmware/gfmun.*`)
+
+The signed Goodix application that runs in the phone's secure world and does
+all the scanning and matching. Unchanged files from `NON-HLOS.bin` (`image/`)
+of `munch_global_images_OS1.0.12.0.ULMMIXM_14.0`, the same for every phone.
+They stay split and in this place because the loader looks for them there, and
+their segments can't be joined like the ones above. Calibration and enrolled
+fingers belong to a single phone and are never put here.
+
 ### Camera sensor tables (`lib/firmware/xiaomi/munch/camera/`)
 
 Register tables for the `munch-camera` kernel driver, made from the sensor

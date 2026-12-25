@@ -19,4 +19,5 @@ squash "$DUMP/fw-audio/adsp.mdt"       "$DST/adsp.mbn"
 squash "$DUMP/fw-sensors/slpi/slpi.mdt" "$DST/slpi.mbn"
 if [ -n "$MODEM" ]; then
 	squash "$MODEM/venus.mdt" "$DST/venus.mbn"
+	cp "$MODEM"/gfmun.mdt "$MODEM"/gfmun.b0[0-7] lib/firmware/
 fi
